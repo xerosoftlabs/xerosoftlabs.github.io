@@ -49,11 +49,27 @@ APPS = [
         "shots": 5,
         "play_url": None,
         "keywords": "football game, soccer game, idle football, football career game, juggling game",
-        # privacy facts, written only from what the build really does (checked against the game repo)
+        # privacy facts. Must match the Play Console Data safety form (declared 2026-12-19 for the store
+        # version: Google AdMob ads and optional Google Play Games sign-in). Sections are (heading, HTML).
         "privacy": {
-            "collect": "The current version of the game does not collect, store on our servers or share any personal information. It has no account, no sign-in, no ads, no analytics and no in-app purchases.",
-            "storage": "Your progress (money, skills, items and settings) is saved only on your device. It never leaves your phone, and uninstalling the game deletes it.",
-            "permissions": "The game does not ask for access to your contacts, camera, microphone, location, photos or files.",
+            "sections": [
+                ("Summary", "<p>The game is free and shows ads from <b>Google AdMob</b>. You can optionally sign in with <b>Google Play Games</b> for achievements, leaderboards and saved games. We, XeroSoft Labs, do not run servers of our own and do not store, sell or see your personal information. The data described below is collected by Google's services, which the game uses.</p>"),
+                ("Ads (Google AdMob)", "<p>To show ads, measure them and prevent fraud, the Google Mobile Ads SDK collects and shares with Google:</p><ul><li><b>Device identifiers:</b> your Android advertising ID and app set ID.</li><li><b>Approximate location:</b> estimated from your IP address (not GPS).</li><li><b>App interactions:</b> such as app launches, taps and ad views.</li><li><b>Diagnostics:</b> such as crash logs, app launch time and performance.</li></ul><p>In the European Economic Area, the UK and Switzerland the game asks for your consent before personalised ads are shown, and you can change your choice later in the game's settings. Anywhere, you can reset or delete your advertising ID in Android settings (Settings &rarr; Google &rarr; Ads) to stop personalised ads. How Google uses this data: <a href=\"https://policies.google.com/technologies/partner-sites\" rel=\"noopener\">How Google uses information from apps that use its services</a> and the <a href=\"https://policies.google.com/privacy\" rel=\"noopener\">Google Privacy Policy</a>.</p>"),
+                ("Google Play Games (optional)", "<p>Signing in is optional; the game is fully playable without it. If you sign in, Google Play Games Services shares your gamer identity (gamertag and avatar) with the game and stores your achievements, scores, experience and saved game progress on Google's servers, together with analytics and diagnostics that Google uses to run the service. Your gamertag may appear on leaderboards, depending on your Play Games visibility settings. We do not ask for your friends list.</p>"),
+                ("Your game progress", "<p>Your progress (money, skills, items and settings) is saved on your device. If you use Play Games saved games, a copy is also stored in your Google account. Uninstalling the game deletes the copy on your device.</p>"),
+                ("Purchases", "<p>The game's shop uses in-game money only. If real-money purchases are added later, they will be handled by Google Play billing, and this policy will be updated first.</p>"),
+                ("Permissions", "<p>The game uses internet access (for ads and Play Games). It does not ask for access to your contacts, camera, microphone, precise location, photos or files.</p>"),
+                ("Security", "<p>Data collected by AdMob and Play Games is encrypted in transit (TLS/HTTPS).</p>"),
+                ("Deleting your data", "<p>See <a href=\"../delete-data/\">how to delete your data</a> for each kind of data and how long it is kept.</p>"),
+                ("Children", "<p>The game is meant for players aged 13 and over. It is not directed at children under 13, and we do not knowingly collect information from them.</p>"),
+                ("Changes", "<p>If an update changes what data the game uses, we update this policy before that update is released. The date above shows the latest version.</p>"),
+            ],
+            "deletion": [
+                ("Play Games data", "<p>Your gamertag, achievements, scores, experience and saved games are stored by Google. Delete them in the <b>Google Play Games</b> app (Profile &rarr; Settings &rarr; Delete Play Games account &amp; data), or for this game only under its entry in your Play Games profile, or from your Google Account at <a href=\"https://myaccount.google.com/\" rel=\"noopener\">myaccount.google.com</a>. Google deletes it as described in its privacy policy.</p>"),
+                ("Ad data", "<p>Ad data is linked to your Android advertising ID. Open Android <b>Settings &rarr; Google &rarr; Ads</b> and choose <b>Delete advertising ID</b> (or Reset). Data linked to the old ID can no longer be connected to you. Google keeps ad data as described in the <a href=\"https://policies.google.com/privacy\" rel=\"noopener\">Google Privacy Policy</a>.</p>"),
+                ("Progress on your device", "<p>Uninstall the game, or clear its storage in Android Settings &rarr; Apps. This deletes it immediately.</p>"),
+                ("Ask us", "<p>Email <a href=\"mailto:{EMAIL}?subject=Data%20deletion%20request\">{EMAIL}</a> with the subject \"Data deletion request\". We keep no player data on our own servers, so we will confirm that within 30 days and help you with the steps above. We keep your email only as long as needed to answer it.</p>"),
+            ],
         },
     },
     {
@@ -229,6 +245,7 @@ def app_page(app):
     socials = [l for l in app["links"] if l[1] != "Official website"]
     links = "".join(f'<a href="{u}" rel="noopener"><span class="ms">{ic}</span>{E(n)}<span class="ms end">open_in_new</span></a>' for ic, n, u in socials)
     priv = f'<a href="privacy/"><span class="ms">policy</span>Privacy policy<span class="ms end">chevron_right</span></a>' if app["privacy"] else ""
+    dele = f'<a href="delete-data/"><span class="ms">delete</span>Delete your data<span class="ms end">chevron_right</span></a>' if app["privacy"] and app["privacy"].get("deletion") else ""
     t += f"""<main>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="{up}">XeroSoft Labs</a><span class="ms">chevron_right</span><a href="{up}#games">Games</a><span class="ms">chevron_right</span><span>{E(app['short_name'])}</span></nav>
   <div class="layout">
@@ -249,7 +266,7 @@ def app_page(app):
         <dt>Platform</dt><dd>Android</dd>
         <dt>Developer</dt><dd>XeroSoft Labs</dd></dl></div>
       {f'<div class="panel links"><h3>Follow</h3>{links}</div>' if links else ''}
-      <div class="panel links"><h3>Privacy and support</h3>{priv}<a href="mailto:{EMAIL}?subject={E(app['short_name'])}"><span class="ms">mail</span>Email support<span class="ms end">chevron_right</span></a></div>
+      <div class="panel links"><h3>Privacy and support</h3>{priv}{dele}<a href="mailto:{EMAIL}?subject={E(app['short_name'])}"><span class="ms">mail</span>Email support<span class="ms end">chevron_right</span></a></div>
     </aside>
   </div>
 </main>
@@ -264,18 +281,37 @@ def privacy_page(app):
     path = f"/apps/{s}/privacy/"
     up = "../../../"
     t = head(f"Privacy policy: {app['short_name']} | XeroSoft Labs", f"How {app['short_name']} by XeroSoft Labs handles your data.", path)
+    body = "".join(f"<h2>{E(h)}</h2>{x.replace('{EMAIL}', EMAIL)}" for h, x in p["sections"])
     t += f"""<main>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="{up}">XeroSoft Labs</a><span class="ms">chevron_right</span><a href="../">{E(app['short_name'])}</a><span class="ms">chevron_right</span><span>Privacy</span></nav>
   <article class="doc">
     <h1>Privacy policy</h1>
     <p class="updated">{E(app['name'])} &middot; Last updated: {UPDATED_TEXT}</p>
     <p><b>{E(app['name'])}</b> ("the game") is made by <b>XeroSoft Labs</b>. This policy explains what happens to your information when you play.</p>
-    <h2>What we collect</h2><p>{E(p['collect'])}</p>
-    <h2>Your game progress</h2><p>{E(p['storage'])}</p>
-    <h2>Permissions</h2><p>{E(p['permissions'])}</p>
-    <h2>Children</h2><p>The game is not directed at children under 13, and we do not knowingly collect information from anyone, including children.</p>
-    <h2>Changes</h2><p>If a future update adds features that use data, such as ads, analytics, cloud saves or Google Play Games sign-in, we will update this policy before that update is released and describe what is collected, why, and who it is shared with. The date above shows the latest version.</p>
+    {body}
     <h2>Contact</h2><p>Questions about this policy: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+  </article>
+</main>
+"""
+    write(path, t + foot(up))
+    if p.get("deletion"):
+        deletion_page(app)
+
+
+def deletion_page(app):
+    s, p = app["slug"], app["privacy"]
+    path = f"/apps/{s}/delete-data/"
+    up = "../../../"
+    t = head(f"Delete your data: {app['short_name']} | XeroSoft Labs", f"How to delete your data from {app['short_name']} by XeroSoft Labs.", path)
+    body = "".join(f"<h2>{E(h)}</h2>{x.replace('{EMAIL}', EMAIL)}" for h, x in p["deletion"])
+    t += f"""<main>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{up}">XeroSoft Labs</a><span class="ms">chevron_right</span><a href="../">{E(app['short_name'])}</a><span class="ms">chevron_right</span><span>Delete your data</span></nav>
+  <article class="doc">
+    <h1>Delete your data</h1>
+    <p class="updated">{E(app['name'])} by XeroSoft Labs &middot; Last updated: {UPDATED_TEXT}</p>
+    <p><b>{E(app['name'])}</b> has no accounts of its own, and XeroSoft Labs keeps no player data on its servers. The data the game uses is stored on your device or by Google (AdMob ads and optional Google Play Games sign-in). Here is how to delete each kind.</p>
+    {body}
+    <p>Full details: <a href="../privacy/">privacy policy</a>.</p>
   </article>
 </main>
 """
@@ -305,7 +341,7 @@ def studio_privacy():
 
 
 def extras():
-    urls = ["/", "/privacy/"] + [f"/apps/{a['slug']}/" for a in APPS] + [f"/apps/{a['slug']}/privacy/" for a in APPS if a["privacy"]]
+    urls = ["/", "/privacy/"] + [f"/apps/{a['slug']}/" for a in APPS] + [f"/apps/{a['slug']}/privacy/" for a in APPS if a["privacy"]] + [f"/apps/{a['slug']}/delete-data/" for a in APPS if a["privacy"] and a["privacy"].get("deletion")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{UPDATED}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(sm)
