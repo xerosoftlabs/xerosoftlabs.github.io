@@ -8,6 +8,7 @@ Rules: an app shows "Coming soon" until it has a play_url; nothing is claimed th
 """
 import html
 import json
+import hashlib
 import os
 
 BASE = "https://xerosoftlabs.github.io"
@@ -15,6 +16,7 @@ EMAIL = "streetstostadium.official@gmail.com"
 UPDATED = "2026-12-19"
 UPDATED_TEXT = "19 December 2026"
 ROOT = os.path.dirname(os.path.abspath(__file__))
+CSS_V = hashlib.sha1(open(os.path.join(ROOT, "assets/m3.css"), "rb").read()).hexdigest()[:8]
 
 APPS = [
     {
@@ -130,7 +132,7 @@ def head(title, desc, path, image=None, extra=""):
 <meta name="theme-color" content="#fafdfc">
 <link rel="icon" href="{up}assets/mark.svg" type="image/svg+xml">
 {FONTS}
-<link rel="stylesheet" href="{up}assets/m3.css">
+<link rel="stylesheet" href="{up}assets/m3.css?v={CSS_V}">
 {extra}</head>
 <body>
 <header class="bar">
