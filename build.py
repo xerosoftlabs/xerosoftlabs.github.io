@@ -104,7 +104,7 @@ APPS = [
 
 E = html.escape
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&'
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&'
          'family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=swap">')
 
 
@@ -127,7 +127,7 @@ def head(title, desc, path, image=None, extra=""):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{img}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fbfaff">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="{up}assets/mark.svg" type="image/svg+xml">
 {FONTS}
 <link rel="stylesheet" href="{up}assets/m3.css">
