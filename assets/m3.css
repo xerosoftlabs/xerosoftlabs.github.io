@@ -101,3 +101,14 @@ footer { margin-top: 48px; background: var(--s1); }
 footer .in { max-width: 1200px; margin: 0 auto; padding: 24px; display: flex; gap: 24px; flex-wrap: wrap; align-items: center; font-size: 14px; color: var(--on-var); }
 footer a { color: var(--on-var); }
 footer .sp { margin-left: auto; }
+.brand { white-space: nowrap; }
+.head > div { min-width: 0; }
+@media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  main { padding: 0 16px; }
+  .bar { padding: 0 8px 0 16px; } .brand { font-size: 20px; } .bar nav a { padding: 10px 10px; }
+  .bar nav a[href$="#about"] { display: none; }
+  .head { gap: 14px; } .head img { width: 72px; height: 72px; border-radius: 16px; } .head h1 { font-size: 24px; }
+  .hero { padding: 40px 0 24px; } .hero p { font-size: 18px; }
+  .shots img { width: 150px; }
+}
