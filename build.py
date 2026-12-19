@@ -104,8 +104,8 @@ APPS = [
 
 E = html.escape
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&'
-         'family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=swap">')
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&'
+         'family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap">')
 
 
 def head(title, desc, path, image=None, extra=""):
@@ -127,26 +127,25 @@ def head(title, desc, path, image=None, extra=""):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{img}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#fafdfc">
 <link rel="icon" href="{up}assets/mark.svg" type="image/svg+xml">
 {FONTS}
 <link rel="stylesheet" href="{up}assets/m3.css">
 {extra}</head>
 <body>
 <header class="bar">
-  <a class="brand" href="{up or './'}"><img src="{up}assets/mark.svg" alt="" width="34" height="34">XeroSoft Labs</a>
-  <nav><a href="{up}#games">Games</a><a class="hide-sm" href="{up}#studio">Studio</a><a href="{up}#contact">Contact</a></nav>
+  <a class="brand" href="{up or './'}"><img src="{up}assets/mark.svg" alt="" width="32" height="32">XeroSoft Labs</a>
+  <nav><a href="{up}#games">Games</a><a href="{up}#about">About</a><a href="{up}#contact">Contact</a></nav>
 </header>
 """
 
 
 def foot(up):
     return f"""<footer><div class="in">
-  <a class="brand" href="{up or './'}"><img src="{up}assets/mark.svg" alt="" width="28" height="28">XeroSoft Labs</a>
-  <span>&copy; 2026</span>
-  <a class="sp" href="{up}#games">Games</a>
+  <span>&copy; 2026 XeroSoft Labs</span>
   <a href="{up}privacy/">Privacy</a>
   <a href="mailto:{EMAIL}">Contact</a>
+  <a class="sp" href="{up}#games">Games</a>
 </div></footer>
 </body>
 </html>
@@ -158,18 +157,14 @@ def ld(obj):
 
 
 def status_tag(app):
-    return ('<span class="tag live"><span class="ms">check_circle</span>On Google Play</span>' if app["play_url"]
-            else '<span class="tag soon"><span class="ms">schedule</span>Coming soon</span>')
+    return '<span class="chip live">On Google Play</span>' if app["play_url"] else '<span class="chip soon">Coming soon</span>'
 
 
 def game_card(app, up):
     a = f"{up}assets/apps/{app['slug']}/"
-    return f"""      <a class="game" href="{up}apps/{app['slug']}/">
-        <img class="banner" src="{a}feature.webp" alt="{E(app['name'])}" width="1024" height="500" loading="lazy">
-        <div class="body"><img class="ic" src="{a}icon.png" alt="" width="72" height="72">
-          <h3>{E(app['name'])}</h3><p>{E(app['tagline'])}</p>
-          <div class="tags"><span class="tag"><span class="ms">{app['genre_icon']}</span>{E(app['genre'])}</span>{status_tag(app)}</div></div>
-      </a>
+    return f"""      <a class="item" href="{up}apps/{app['slug']}/"><img src="{a}icon.png" alt="{E(app['short_name'])} icon" width="64" height="64" loading="lazy">
+        <div class="t"><div class="n">{E(app['name'])}{status_tag(app)}</div><div class="m">{E(app['tagline'])}</div></div>
+        <div class="g"><span class="ms">{app['genre_icon']}</span>{E(app['genre'])}</div><span class="ms">chevron_right</span></a>
 """
 
 
@@ -183,39 +178,24 @@ def home():
     org = {"@context": "https://schema.org", "@type": "Organization", "name": "XeroSoft Labs", "url": BASE + "/",
            "logo": BASE + "/assets/mark.png", "email": EMAIL}
     t = head("XeroSoft Labs: casual and idle mobile games", "XeroSoft Labs is an independent studio making casual, puzzle and idle games for Android, including Street to Stadium, Bus Croud and Ludo Royale.", "/", extra=ld(org))
-    icons = "".join(f'<img src="assets/apps/{a["slug"]}/icon.png" alt="{E(a["short_name"])}" width="200" height="200">' for a in APPS[:3])
     t += f"""<main>
   <section class="hero">
-    <div>
-      <span class="eyebrow"><span class="ms">auto_awesome</span>Independent game studio</span>
-      <h1>Playful games for <em>every pocket.</em></h1>
-      <p>We make casual, puzzle and idle games for Android: easy to pick up, hard to put down, and full of original characters.</p>
-      <div class="actions">
-        <a class="btn filled" href="#games"><span class="ms">sports_esports</span>See our games</a>
-        <a class="btn outlined" href="#contact"><span class="ms">mail</span>Get in touch</a>
-      </div>
-    </div>
-    <div class="float" aria-hidden="true">{icons}</div>
+    <h1>Playful games for every pocket.</h1>
+    <p>XeroSoft Labs is an independent studio making casual, puzzle and idle games for Android.</p>
+    <div class="actions"><a class="btn filled" href="#games">Our games</a><a class="btn outlined" href="mailto:{EMAIL}">Contact us</a></div>
   </section>
-
   <section class="sec" id="games">
-    <div class="sec-head"><h2>Our games</h2><p>{len(APPS)} titles, launching on Google Play</p></div>
-    <div class="games">
+    <h2>Games</h2>
+    <div class="list">
 {''.join(game_card(a, '') for a in APPS)}    </div>
   </section>
-
-  <section class="sec" id="studio">
-    <div class="sec-head"><h2>The studio</h2></div>
-    <div class="cards">
-      <div class="card"><div class="bub"><span class="ms">bolt</span></div><h3>Small team, fast ideas</h3><p>We prototype quickly, test with real players and only ship what feels fun.</p></div>
-      <div class="card"><div class="bub"><span class="ms">palette</span></div><h3>Our own characters</h3><p>Every game has original art and its own personality.</p></div>
-      <div class="card"><div class="bub"><span class="ms">shield</span></div><h3>Respect for players</h3><p>Plain-language privacy policies and fair, optional monetisation.</p></div>
+  <section class="about" id="about">
+    <h2>About the studio</h2>
+    <div>
+      <p>We're a small team that prototypes fast, tests with real players and only ships what feels fun. Every game has its own original characters and art.</p>
+      <p>We keep things fair: plain-language privacy policies for every game, and no tricks.</p>
+      <p id="contact">Business, press or support: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
     </div>
-  </section>
-
-  <section class="sec" id="contact">
-    <div class="contact"><div><h2>Let's talk</h2><p>Questions, feedback or partnerships: we read every email.</p></div>
-      <a class="btn" href="mailto:{EMAIL}"><span class="ms">send</span>Email us</a></div>
   </section>
 </main>
 """
@@ -238,32 +218,38 @@ def app_page(app):
     desc = f"{app['short_name']} by XeroSoft Labs: {app['tagline']} Coming soon to Android."
     t = head(f"{app['name']} | XeroSoft Labs", desc, path, f"/assets/apps/{s}/feature.jpg",
              extra=f'<meta name="keywords" content="{E(app["keywords"])}">\n' + ld(soft) + ld(crumbs))
-    play = (f'<a class="btn filled" href="{app["play_url"]}"><span class="ms">shop</span>Get it on Google Play</a>' if app["play_url"]
-            else '<span class="btn tonal static"><span class="ms">schedule</span>Coming soon to Google Play</span>')
+    play = (f'<a class="btn filled block" href="{app["play_url"]}"><span class="ms">shop</span>Get it on Google Play</a>' if app["play_url"]
+            else '<span class="btn tonal block static"><span class="ms">schedule</span>Coming soon to Google Play</span>')
     site = next((l for l in app["links"] if l[1] == "Official website"), None)
-    site_btn = f'<a class="btn outlined" href="{site[2]}"><span class="ms">language</span>Official website</a>' if site else ""
+    site_btn = f'<a class="btn outlined block" href="{site[2]}"><span class="ms">language</span>Official website</a>' if site else ""
     shots = "".join(f'<img src="{a}shot{i}.webp" alt="{E(app["short_name"])} screenshot {i}" width="270" height="480" loading="lazy">' for i in range(1, app["shots"] + 1))
-    feats = "".join(f'<div class="card"><div class="bub"><span class="ms">{ic}</span></div><h3>{E(h)}</h3><p>{E(p)}</p></div>' for ic, h, p in app["features"])
-    links = "".join(f'<a class="chip-link" href="{u}" rel="noopener"><span class="ms">{ic}</span>{E(n)}</a>' for ic, n, u in app["links"])
-    support = (f'<a class="chip-link" href="privacy/"><span class="ms">policy</span>Privacy policy</a>' if app["privacy"] else "") + \
-              f'<a class="chip-link" href="mailto:{EMAIL}?subject={E(app["short_name"])}"><span class="ms">mail</span>Email support</a>'
+    feats = "".join(f'<li><span class="ms">check_circle</span><span><b>{E(h)}.</b> {E(p)}</span></li>' for ic, h, p in app["features"])
+    socials = [l for l in app["links"] if l[1] != "Official website"]
+    links = "".join(f'<a href="{u}" rel="noopener"><span class="ms">{ic}</span>{E(n)}<span class="ms end">open_in_new</span></a>' for ic, n, u in socials)
+    priv = f'<a href="privacy/"><span class="ms">policy</span>Privacy policy<span class="ms end">chevron_right</span></a>' if app["privacy"] else ""
     t += f"""<main>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="{up}">XeroSoft Labs</a><span class="ms">chevron_right</span><a href="{up}#games">Games</a><span class="ms">chevron_right</span><span>{E(app['short_name'])}</span></nav>
-  <div class="showcase"><img src="{a}feature.webp" alt="{E(app['name'])}" width="1024" height="500"></div>
-  <section class="app-head">
-    <img class="app-icon" src="{a}icon.png" alt="{E(app['short_name'])} icon" width="128" height="128">
-    <div><h1>{E(app['name'])}</h1><div class="dev">by XeroSoft Labs</div></div>
-  </section>
-  <div class="app-meta">
-    <div class="tags"><span class="tag"><span class="ms">{app['genre_icon']}</span>{E(app['genre'])}</span><span class="tag"><span class="ms">android</span>Android</span>{status_tag(app)}</div>
-    <p class="lead-text">{E(app['tagline'])}</p>
-    <div class="actions">{play}{site_btn}</div>
+  <div class="layout">
+    <div class="content">
+      <div class="head"><img src="{a}icon.png" alt="{E(app['short_name'])} icon" width="96" height="96">
+        <div><h1>{E(app['name'])}</h1><div class="dev">XeroSoft Labs</div></div></div>
+      <img class="feature" src="{a}feature.webp" alt="{E(app['name'])}" width="1024" height="500">
+      <h2>Screenshots</h2><div class="shots">{shots}</div>
+      <h2>About this game</h2>{''.join(f'<p>{E(p)}</p>' for p in app['description'])}
+      <h2>What you can do</h2><ul class="checks">{feats}</ul>
+    </div>
+    <aside class="side">
+      <div class="panel">{play}{site_btn}</div>
+      <div class="panel"><h3>Details</h3><dl class="facts">
+        <dt>Status</dt><dd>{'On Google Play' if app['play_url'] else 'Coming soon'}</dd>
+        <dt>Genre</dt><dd>{E(app['genre'])}</dd>
+        <dt>Type</dt><dd>{E(app['subgenre'])}</dd>
+        <dt>Platform</dt><dd>Android</dd>
+        <dt>Developer</dt><dd>XeroSoft Labs</dd></dl></div>
+      {f'<div class="panel links"><h3>Follow</h3>{links}</div>' if links else ''}
+      <div class="panel links"><h3>Privacy and support</h3>{priv}<a href="mailto:{EMAIL}?subject={E(app['short_name'])}"><span class="ms">mail</span>Email support<span class="ms end">chevron_right</span></a></div>
+    </aside>
   </div>
-  <section class="sec"><div class="sec-head"><h2>Screenshots</h2></div><div class="shots">{shots}</div></section>
-  <section class="sec"><div class="sec-head"><h2>About this game</h2></div><div class="card prose">{''.join(f'<p>{E(p)}</p>' for p in app['description'])}</div></section>
-  <section class="sec"><div class="sec-head"><h2>Highlights</h2></div><div class="cards">{feats}</div></section>
-  {f'<section class="sec"><div class="sec-head"><h2>Follow {E(app["short_name"])}</h2></div><div class="chips">{links}</div></section>' if links else ''}
-  <section class="sec"><div class="sec-head"><h2>Privacy and support</h2></div><div class="chips">{support}</div></section>
 </main>
 """
     write(path, t + foot(up))
@@ -296,7 +282,7 @@ def privacy_page(app):
 
 def studio_privacy():
     up = "../"
-    rows = "".join(f'<a href="{up}apps/{a["slug"]}/privacy/"><img src="{up}assets/apps/{a["slug"]}/icon.png" alt="" width="44" height="44">{E(a["name"])}<span class="ms">arrow_forward</span></a>'
+    rows = "".join(f'<a class="item" href="{up}apps/{a["slug"]}/privacy/"><img src="{up}assets/apps/{a["slug"]}/icon.png" alt="" width="64" height="64"><div class="t"><div class="n">{E(a["name"])}</div><div class="m">Privacy policy</div></div><span class="ms">chevron_right</span></a>'
                    for a in APPS if a["privacy"])
     t = head("Privacy | XeroSoft Labs", "Privacy policies for XeroSoft Labs games and this website.", "/privacy/")
     t += f"""<main>
@@ -305,7 +291,7 @@ def studio_privacy():
     <p class="updated">Last updated: {UPDATED_TEXT}</p>
     <p>Each XeroSoft Labs game has its own privacy policy, because each game handles data differently. A game's policy is also linked from its Google Play store listing.</p>
     <h2>Game privacy policies</h2>
-    <div class="doc-list">{rows}</div>
+    <div class="list">{rows}</div>
     <h2>This website</h2>
     <p>This website has no accounts, forms, cookies, ads or analytics. It is hosted on GitHub Pages; GitHub may keep standard server logs, such as IP addresses, to run and secure the service, as described in the GitHub Privacy Statement.</p>
     <h2>Contact</h2>
@@ -325,7 +311,7 @@ def extras():
     t = head("Page not found | XeroSoft Labs", "This page doesn't exist.", "/404.html")
     t = t.replace('href="./"', 'href="/"').replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/').replace('href="#', 'href="/#')
     t += """<main><article class="doc"><h1>Page not found</h1><p>That page doesn't exist. Try the games instead.</p>
-<a class="btn filled" href="/#games"><span class="ms">sports_esports</span>See our games</a></article></main>
+<a class="btn filled" href="/#games">Our games</a></article></main>
 """
     f = foot("/").replace('href="/#', 'href="/#')
     open(os.path.join(ROOT, "404.html"), "w").write(t + f)
