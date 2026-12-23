@@ -4,6 +4,9 @@
 
 Writes index.html, apps/<slug>/index.html, apps/<slug>/privacy/index.html (only for apps whose privacy facts are filled in),
 privacy/index.html, 404.html, sitemap.xml and robots.txt. Edit APPS, run it, commit, push.
+An app with its own website ("home": base URL, "home_repo": its local repo) keeps its privacy, delete-data and terms
+pages there: this script writes them into that repo (in the app site's style) and makes the XeroSoft copies redirect
+to them. Commit and push both repos.
 Rules: an app shows "Coming soon" until it has a play_url; nothing is claimed that the game doesn't do.
 """
 import html
@@ -13,8 +16,8 @@ import os
 
 BASE = "https://xerosoftlabs.github.io"
 EMAIL = "streetstostadium.official@gmail.com"
-UPDATED = "2026-12-19"
-UPDATED_TEXT = "19 December 2026"
+UPDATED = "2026-12-23"
+UPDATED_TEXT = "23 December 2026"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CSS_V = hashlib.sha1(open(os.path.join(ROOT, "assets/m3.css"), "rb").read()).hexdigest()[:8]
 
@@ -51,6 +54,8 @@ APPS = [
         "keywords": "football game, soccer game, idle football, football career game, juggling game",
         # privacy facts. Must match the Play Console Data safety form (declared 2026-12-19 for the store
         # version: Google AdMob ads and optional Google Play Games sign-in). Sections are (heading, HTML).
+        "home": "https://s2stadium.github.io",
+        "home_repo": "../s2stadium.github.io",
         "privacy": {
             "sections": [
                 ("Summary", "<p>The game is free and shows ads from <b>Google AdMob</b>. You can optionally sign in with <b>Google Play Games</b> for achievements, leaderboards and saved games. We, XeroSoft Labs, do not run servers of our own and do not store, sell or see your personal information. The data described below is collected by Google's services, which the game uses.</p>"),
@@ -58,10 +63,10 @@ APPS = [
                 ("Google Play Games (optional)", "<p>Signing in is optional; the game is fully playable without it. If you sign in, Google Play Games Services shares your gamer identity (gamertag and avatar) with the game and stores your achievements, scores, experience and saved game progress on Google's servers, together with analytics and diagnostics that Google uses to run the service. Your gamertag may appear on leaderboards, depending on your Play Games visibility settings. We do not ask for your friends list.</p>"),
                 ("Your game progress", "<p>Your progress (money, skills, items and settings) is saved on your device. If you use Play Games saved games, a copy is also stored in your Google account. Uninstalling the game deletes the copy on your device.</p>"),
                 ("Purchases", "<p>The game's shop uses in-game money only. If real-money purchases are added later, they will be handled by Google Play billing, and this policy will be updated first.</p>"),
-                ("Permissions", "<p>The game uses internet access (for ads and Play Games). It does not ask for access to your contacts, camera, microphone, precise location, photos or files.</p>"),
+                ("Permissions", "<p>The game uses internet access (for ads and Play Games) and vibration (for haptic feedback, which you can turn off with VIBRATION in the game's settings). It does not ask for access to your contacts, camera, microphone, precise location, photos or files.</p>"),
                 ("Security", "<p>Data collected by AdMob and Play Games is encrypted in transit (TLS/HTTPS).</p>"),
                 ("Deleting your data", "<p>See <a href=\"../delete-data/\">how to delete your data</a> for each kind of data and how long it is kept.</p>"),
-                ("Children", "<p>The game is meant for players aged 13 and over. It is not directed at children under 13, and we do not knowingly collect information from them.</p>"),
+                ("Children", "<p>The game is designed for players aged 18 and over. It is not directed at children, and we do not knowingly collect personal information from children under 13.</p>"),
                 ("Changes", "<p>If an update changes what data the game uses, we update this policy before that update is released. The date above shows the latest version.</p>"),
             ],
             "deletion": [
@@ -69,6 +74,19 @@ APPS = [
                 ("Ad data", "<p>Ad data is linked to your Android advertising ID. Open Android <b>Settings &rarr; Google &rarr; Ads</b> and choose <b>Delete advertising ID</b> (or Reset). Data linked to the old ID can no longer be connected to you. Google keeps ad data as described in the <a href=\"https://policies.google.com/privacy\" rel=\"noopener\">Google Privacy Policy</a>.</p>"),
                 ("Progress on your device", "<p>Uninstall the game, or clear its storage in Android Settings &rarr; Apps. This deletes it immediately.</p>"),
                 ("Ask us", "<p>Email <a href=\"mailto:{EMAIL}?subject=Data%20deletion%20request\">{EMAIL}</a> with the subject \"Data deletion request\". We keep no player data on our own servers, so we will confirm that within 30 days and help you with the steps above. We keep your email only as long as needed to answer it.</p>"),
+            ],
+            "terms": [
+                ('Agreement', '<p>These terms apply to <b>Street to Stadium: Football</b> ("the game"), made by <b>XeroSoft Labs</b> ("we", "us"). By downloading or playing the game you agree to them. If you don\'t agree, please don\'t use the game. The Google Play Terms of Service also apply to apps downloaded from Google Play.</p>'),
+                ('Your licence', '<p>We give you a personal, non-exclusive, non-transferable, revocable licence to install and play the game on devices you own or control, for your own non-commercial entertainment. You may not copy, modify, decompile, reverse engineer, resell or distribute the game, or use cheats, bots, modified versions or exploits, except where the law allows it.</p>'),
+                ('In-game money and items', "<p>Cash, gold, gear, kits, boots, balls and other items in the game are virtual. They have no real-world value, can't be exchanged for real money or transferred, and are licensed to you, not sold. We may change, rebalance or remove them in updates. If you uninstall the game or lose your device without a backup, your progress can be lost.</p>"),
+                ('Ads', '<p>The game is free and shows ads served by Google AdMob. Some ads may give in-game rewards when you choose to watch them. We don\'t control the content of third-party ads or the products they promote. How ad data is handled is described in the <a href="../privacy/">privacy policy</a>.</p>'),
+                ('Google Play Games', "<p>Signing in with Google Play Games is optional. If you use it, Google's terms apply to your Play Games account, achievements, leaderboards and saved games.</p>"),
+                ('Fair play', "<p>Don't use the game to break the law, to harm other people, or to interfere with the game or the services it uses. We may limit or end your access to features such as leaderboards if you break these terms.</p>"),
+                ('Ownership', '<p>The game, its name, characters, art, music and code belong to XeroSoft Labs or its licensors. Street to Stadium uses no real football clubs, players, leagues or brands; any similarity is coincidental.</p>'),
+                ('Updates and availability', '<p>We may update, change or stop offering the game, or any part of it, at any time. Some features need an internet connection or third-party services that may not always be available.</p>'),
+                ('No warranty', '<p>The game is provided "as is" and "as available", without warranties of any kind, to the extent the law allows. We don\'t promise that it will be error-free or uninterrupted.</p>'),
+                ('Limitation of liability', "<p>To the extent the law allows, XeroSoft Labs is not liable for indirect, incidental or consequential damages, or for loss of data or progress, arising from your use of the game. Nothing in these terms limits rights you have under consumer law that can't be excluded.</p>"),
+                ('Changes to these terms', '<p>We may update these terms. The date above shows the latest version. If you keep playing after a change, the new terms apply.</p>'),
             ],
         },
     },
@@ -244,8 +262,8 @@ def app_page(app):
     feats = "".join(f'<li><span class="ms">check_circle</span><span><b>{E(h)}.</b> {E(p)}</span></li>' for ic, h, p in app["features"])
     socials = [l for l in app["links"] if l[1] != "Official website"]
     links = "".join(f'<a href="{u}" rel="noopener"><span class="ms">{ic}</span>{E(n)}<span class="ms end">open_in_new</span></a>' for ic, n, u in socials)
-    priv = f'<a href="privacy/"><span class="ms">policy</span>Privacy policy<span class="ms end">chevron_right</span></a>' if app["privacy"] else ""
-    dele = f'<a href="delete-data/"><span class="ms">delete</span>Delete your data<span class="ms end">chevron_right</span></a>' if app["privacy"] and app["privacy"].get("deletion") else ""
+    icons = {"privacy": "policy", "delete-data": "delete", "terms": "gavel"}
+    legal = "".join(f'<a href="{doc_url(app, k, up)}"><span class="ms">{icons[k]}</span>{DOCS[k][0]}<span class="ms end">chevron_right</span></a>' for k in doc_pages(app))
     t += f"""<main>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="{up}">XeroSoft Labs</a><span class="ms">chevron_right</span><a href="{up}#games">Games</a><span class="ms">chevron_right</span><span>{E(app['short_name'])}</span></nav>
   <div class="layout">
@@ -266,61 +284,138 @@ def app_page(app):
         <dt>Platform</dt><dd>Android</dd>
         <dt>Developer</dt><dd>XeroSoft Labs</dd></dl></div>
       {f'<div class="panel links"><h3>Follow</h3>{links}</div>' if links else ''}
-      <div class="panel links"><h3>Privacy and support</h3>{priv}{dele}<a href="mailto:{EMAIL}?subject={E(app['short_name'])}"><span class="ms">mail</span>Email support<span class="ms end">chevron_right</span></a></div>
+      <div class="panel links"><h3>Privacy and support</h3>{legal}<a href="mailto:{EMAIL}?subject={E(app['short_name'])}"><span class="ms">mail</span>Email support<span class="ms end">chevron_right</span></a></div>
     </aside>
   </div>
 </main>
 """
     write(path, t + foot(up))
-    if app["privacy"]:
-        privacy_page(app)
+    legal_pages(app)
 
 
-def privacy_page(app):
-    s, p = app["slug"], app["privacy"]
-    path = f"/apps/{s}/privacy/"
-    up = "../../../"
-    t = head(f"Privacy policy: {app['short_name']} | XeroSoft Labs", f"How {app['short_name']} by XeroSoft Labs handles your data.", path)
-    body = "".join(f"<h2>{E(h)}</h2>{x.replace('{EMAIL}', EMAIL)}" for h, x in p["sections"])
-    t += f"""<main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="{up}">XeroSoft Labs</a><span class="ms">chevron_right</span><a href="../">{E(app['short_name'])}</a><span class="ms">chevron_right</span><span>Privacy</span></nav>
-  <article class="doc">
-    <h1>Privacy policy</h1>
-    <p class="updated">{E(app['name'])} &middot; Last updated: {UPDATED_TEXT}</p>
-    <p><b>{E(app['name'])}</b> ("the game") is made by <b>XeroSoft Labs</b>. This policy explains what happens to your information when you play.</p>
-    {body}
-    <h2>Contact</h2><p>Questions about this policy: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
-  </article>
-</main>
+DOCS = {  # page slug -> (title, data key)
+    "privacy": ("Privacy policy", "sections"),
+    "delete-data": ("Delete your data", "deletion"),
+    "terms": ("Terms of service", "terms"),
+}
+
+
+def doc_pages(app):
+    """The app's legal pages that have content, in order."""
+    return [k for k, (_, key) in DOCS.items() if app["privacy"] and app["privacy"].get(key)]
+
+
+def doc_url(app, page, up=""):
+    """Where an app's legal page lives: on the app's own website when it has one, else here."""
+    return f"{app['home']}/{page}/" if app.get("home") else f"{up}apps/{app['slug']}/{page}/"
+
+
+def doc_intro(app, page):
+    n = E(app["name"])
+    if page == "privacy":
+        return f"<p><b>{n}</b> (\"the game\") is made by <b>XeroSoft Labs</b>. This policy explains what happens to your information when you play.</p>"
+    if page == "delete-data":
+        return (f"<p><b>{n}</b> has no accounts of its own, and XeroSoft Labs keeps no player data on its servers. The data the game uses is stored "
+                "on your device or by Google (AdMob ads and optional Google Play Games sign-in). Here is how to delete each kind.</p>")
+    return ""
+
+
+def doc_body(app, page):
+    key = DOCS[page][1]
+    body = "".join(f"<h2>{E(h)}</h2>{x.replace('{EMAIL}', EMAIL)}" for h, x in app["privacy"][key])
+    if page == "delete-data":
+        body += '<p>Full details: <a href="../privacy/">privacy policy</a>.</p>'
+    return body + f'<h2>Contact</h2><p>Questions: <a href="mailto:{EMAIL}">{EMAIL}</a></p>'
+
+
+def redirect_page(title, url):
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{E(title)}</title>
+<link rel="canonical" href="{url}">
+<meta http-equiv="refresh" content="0; url={url}">
+<meta name="robots" content="noindex">
+</head>
+<body><p>This page has moved to <a href="{url}">{url}</a>.</p></body>
+</html>
 """
-    write(path, t + foot(up))
-    if p.get("deletion"):
-        deletion_page(app)
 
 
-def deletion_page(app):
-    s, p = app["slug"], app["privacy"]
-    path = f"/apps/{s}/delete-data/"
+def xs_doc_page(app, page):
+    s = app["slug"]
+    path = f"/apps/{s}/{page}/"
     up = "../../../"
-    t = head(f"Delete your data: {app['short_name']} | XeroSoft Labs", f"How to delete your data from {app['short_name']} by XeroSoft Labs.", path)
-    body = "".join(f"<h2>{E(h)}</h2>{x.replace('{EMAIL}', EMAIL)}" for h, x in p["deletion"])
+    title = DOCS[page][0]
+    t = head(f"{title}: {app['short_name']} | XeroSoft Labs", f"{title} for {app['short_name']} by XeroSoft Labs.", path)
     t += f"""<main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="{up}">XeroSoft Labs</a><span class="ms">chevron_right</span><a href="../">{E(app['short_name'])}</a><span class="ms">chevron_right</span><span>Delete your data</span></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{up}">XeroSoft Labs</a><span class="ms">chevron_right</span><a href="../">{E(app['short_name'])}</a><span class="ms">chevron_right</span><span>{E(title)}</span></nav>
   <article class="doc">
-    <h1>Delete your data</h1>
+    <h1>{E(title)}</h1>
     <p class="updated">{E(app['name'])} by XeroSoft Labs &middot; Last updated: {UPDATED_TEXT}</p>
-    <p><b>{E(app['name'])}</b> has no accounts of its own, and XeroSoft Labs keeps no player data on its servers. The data the game uses is stored on your device or by Google (AdMob ads and optional Google Play Games sign-in). Here is how to delete each kind.</p>
-    {body}
-    <p>Full details: <a href="../privacy/">privacy policy</a>.</p>
+    {doc_intro(app, page)}
+    {doc_body(app, page)}
   </article>
 </main>
 """
     write(path, t + foot(up))
+
+
+def home_doc_page(app, page):
+    """A legal page on the app's own website, in that site's style (assets/site.css, logo, footer)."""
+    title = DOCS[page][0]
+    url = doc_url(app, page)
+    links = " &middot; ".join(f'<a href="../{k}/">{E(DOCS[k][0])}</a>' for k in doc_pages(app))
+    t = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="{url}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}: {E(app['short_name'])}</title>
+<meta name="description" content="{E(title)} for {E(app['name'])} by XeroSoft Labs.">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main class="doc">
+  <a class="back" href="../"><img src="../assets/logo.png" alt="{E(app['short_name'])}"></a>
+  <h1>{E(title)}</h1>
+  <p class="updated">{E(app['name'])} by XeroSoft Labs &middot; Last updated: {UPDATED_TEXT}</p>
+  {doc_intro(app, page)}
+  {doc_body(app, page)}
+</main>
+<footer><p>&copy; 2026 <a href="{BASE}/">XeroSoft Labs</a> &middot; <a href="../">{E(app['short_name'])}</a> &middot; {links} &middot; <a href="mailto:{EMAIL}">Contact</a></p></footer>
+</body>
+</html>
+"""
+    full = os.path.join(ROOT, app["home_repo"], page, "index.html")
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    open(full, "w").write(t)
+
+
+def home_sitemap(app):
+    urls = ["/"] + [f"/{k}/" for k in doc_pages(app)]
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    sm += "".join(f"  <url><loc>{app['home']}{u}</loc><lastmod>{UPDATED}</lastmod></url>\n" for u in urls) + "</urlset>\n"
+    open(os.path.join(ROOT, app["home_repo"], "sitemap.xml"), "w").write(sm)
+
+
+def legal_pages(app):
+    for page in doc_pages(app):
+        if app.get("home"):
+            write(f"/apps/{app['slug']}/{page}/", redirect_page(f"{DOCS[page][0]}: {app['short_name']}", doc_url(app, page)))
+            home_doc_page(app, page)
+        else:
+            xs_doc_page(app, page)
+    if app.get("home") and app["privacy"]:
+        home_sitemap(app)
 
 
 def studio_privacy():
     up = "../"
-    rows = "".join(f'<a class="item" href="{up}apps/{a["slug"]}/privacy/"><img src="{up}assets/apps/{a["slug"]}/icon.png" alt="" width="64" height="64"><div class="t"><div class="n">{E(a["name"])}</div><div class="m">Privacy policy</div></div><span class="ms">chevron_right</span></a>'
+    rows = "".join(f'<a class="item" href="{doc_url(a, "privacy", up)}"><img src="{up}assets/apps/{a["slug"]}/icon.png" alt="" width="64" height="64"><div class="t"><div class="n">{E(a["name"])}</div><div class="m">Privacy policy</div></div><span class="ms">chevron_right</span></a>'
                    for a in APPS if a["privacy"])
     t = head("Privacy | XeroSoft Labs", "Privacy policies for XeroSoft Labs games and this website.", "/privacy/")
     t += f"""<main>
@@ -341,7 +436,7 @@ def studio_privacy():
 
 
 def extras():
-    urls = ["/", "/privacy/"] + [f"/apps/{a['slug']}/" for a in APPS] + [f"/apps/{a['slug']}/privacy/" for a in APPS if a["privacy"]] + [f"/apps/{a['slug']}/delete-data/" for a in APPS if a["privacy"] and a["privacy"].get("deletion")]
+    urls = ["/", "/privacy/"] + [f"/apps/{a['slug']}/" for a in APPS] + [f"/apps/{a['slug']}/{k}/" for a in APPS if not a.get("home") for k in doc_pages(a)]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{UPDATED}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(sm)
