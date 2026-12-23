@@ -6,7 +6,7 @@ Writes index.html, apps/<slug>/index.html, apps/<slug>/privacy/index.html (only 
 privacy/index.html, 404.html, sitemap.xml and robots.txt. Edit APPS, run it, commit, push.
 An app with its own website ("home": base URL, "home_repo": its local repo) keeps its privacy, delete-data and terms
 pages there: this script writes them into that repo (in the app site's style) and makes the XeroSoft copies redirect
-to them. Commit and push both repos.
+to them, except pages listed in "both", which are full pages on both sites. Commit and push both repos.
 Rules: an app shows "Coming soon" until it has a play_url; nothing is claimed that the game doesn't do.
 """
 import html
@@ -56,6 +56,7 @@ APPS = [
         # version: Google AdMob ads and optional Google Play Games sign-in). Sections are (heading, HTML).
         "home": "https://s2stadium.github.io",
         "home_repo": "../s2stadium.github.io",
+        "both": ["delete-data"],  # also a full page here, not a redirect (Play Console's data deletion URL points here)
         "privacy": {
             "sections": [
                 ("Summary", "<p>The game is free and shows ads from <b>Google AdMob</b>. You can optionally sign in with <b>Google Play Games</b> for achievements, leaderboards and saved games. We, XeroSoft Labs, do not run servers of our own and do not store, sell or see your personal information. The data described below is collected by Google's services, which the game uses.</p>"),
@@ -404,7 +405,10 @@ def home_sitemap(app):
 
 def legal_pages(app):
     for page in doc_pages(app):
-        if app.get("home"):
+        if app.get("home") and page in app.get("both", []):
+            xs_doc_page(app, page)
+            home_doc_page(app, page)
+        elif app.get("home"):
             write(f"/apps/{app['slug']}/{page}/", redirect_page(f"{DOCS[page][0]}: {app['short_name']}", doc_url(app, page)))
             home_doc_page(app, page)
         else:
@@ -436,7 +440,7 @@ def studio_privacy():
 
 
 def extras():
-    urls = ["/", "/privacy/"] + [f"/apps/{a['slug']}/" for a in APPS] + [f"/apps/{a['slug']}/{k}/" for a in APPS if not a.get("home") for k in doc_pages(a)]
+    urls = ["/", "/privacy/"] + [f"/apps/{a['slug']}/" for a in APPS] + [f"/apps/{a['slug']}/{k}/" for a in APPS for k in doc_pages(a) if not a.get("home") or k in a.get("both", [])]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{UPDATED}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(sm)
