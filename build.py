@@ -92,6 +92,60 @@ APPS = [
         },
     },
     {
+        "slug": "sky-cutter",
+        "name": "Sky Cutter: Kite Flying Fight",
+        "short_name": "Sky Cutter",
+        "package": "com.skycutter.kitefight",
+        "updated_text": "27 December 2026",  # this app's policy date (the site default is UPDATED_TEXT)
+        "genre": "Sports", "genre_icon": "air", "subgenre": "Kite fighting",
+        "tagline": "Rooftop kite fights! Cut rival kites with sharp manjha and rule the sky.",
+        "description": [
+            "Climb to the rooftop, catch the wind and cut every kite in the sky. Sky Cutter is a kite flying fight game inspired by the rooftop kite festivals of South Asia.",
+            "Steer your patang with one thumb, cross strings with rival flyers and saw through their line before they cut yours. Loot falling kites, chain combos and beat the Champions.",
+            "Collect 27 kites, upgrade their Speed, Control, Edge and Grip, and open 10 skies from Morning Rooftops to Starry Night across 100 levels.",
+        ],
+        "features": [
+            ("swipe", "One-thumb kite fights", "Cross strings and keep moving: the faster string wins the pech."),
+            ("toys", "27 kites to collect", "From the Sunny starter kite to legendary Inferno and Dragon."),
+            ("landscape", "10 skies", "Wind gusts, sky lanterns, monsoon lightning, fog and fireworks."),
+            ("wifi_off", "Plays offline", "No internet needed, short runs for a quick break."),
+        ],
+        "links": [],
+        "shots": 5,
+        "play_url": None,
+        "keywords": "kite flying game, kite fight, kite fighting game, patang game, manjha, kite cutting",
+        # privacy facts. Must match the Play Console Data safety form ("no data collected", declared for 0.1.0:
+        # no ads SDK, no analytics, no accounts, no network code). Update both before AdMob or analytics ship.
+        "privacy": {
+            "sections": [
+                ("Summary", "<p>Sky Cutter does not collect, store, share or sell any personal information. The game has no accounts, no ads, no analytics and no online features. It plays fully offline. We, XeroSoft Labs, receive no data from it.</p>"),
+                ("Your game progress", "<p>Your progress (coins, gems, kites, levels and settings) is saved only in a file on your device. It never leaves your device. Uninstalling the game, or clearing its storage in Android Settings &rarr; Apps, deletes it.</p>"),
+                ("Ads and purchases", "<p>The current version shows no ads and sells nothing for real money. Rewards that look like ad offers are paid with in-game coins or gems. If ads (Google AdMob) or real-money purchases are added later, this policy will be updated before that version is released, and the game will ask for consent where the law requires it.</p>"),
+                ("Permissions", "<p>The game uses vibration for haptic feedback, which you can turn off with VIBRATION in the game's settings. Its game engine also declares internet access, but the current version sends nothing over the internet. It does not ask for access to your contacts, camera, microphone, location, photos or files.</p>"),
+                ("Google Play", "<p>Google Play may collect data when you download and update the game, as described in the <a href=\"https://policies.google.com/privacy\" rel=\"noopener\">Google Privacy Policy</a>. That data is handled by Google, not by the game.</p>"),
+                ("Deleting your data", "<p>See <a href=\"../delete-data/\">how to delete your data</a>.</p>"),
+                ("Children", "<p>The game is made for a general audience aged 13 and over. It is not directed at children, and it collects no personal information from anyone, including children under 13.</p>"),
+                ("Changes", "<p>If an update changes what data the game uses, we update this policy before that update is released. The date above shows the latest version.</p>"),
+            ],
+            "deletion": [
+                ("Progress on your device", "<p>All game data lives on your device. Uninstall the game, or clear its storage in Android Settings &rarr; Apps &rarr; Sky Cutter &rarr; Storage. This deletes it immediately and completely.</p>"),
+                ("Data we hold", "<p>None. The game sends nothing to us or to anyone else.</p>"),
+                ("Ask us", "<p>Questions? Email <a href=\"mailto:{EMAIL}?subject=Sky%20Cutter%20data\">{EMAIL}</a>. We keep your email only as long as needed to answer it.</p>"),
+            ],
+            "terms": [
+                ('Agreement', '<p>These terms apply to <b>Sky Cutter: Kite Flying Fight</b> ("the game"), made by <b>XeroSoft Labs</b> ("we", "us"). By downloading or playing the game you agree to them. If you don\'t agree, please don\'t use the game. The Google Play Terms of Service also apply to apps downloaded from Google Play.</p>'),
+                ('Your licence', '<p>We give you a personal, non-exclusive, non-transferable, revocable licence to install and play the game on devices you own or control, for your own non-commercial entertainment. You may not copy, modify, decompile, reverse engineer, resell or distribute the game, or use cheats, modified versions or exploits, except where the law allows it.</p>'),
+                ('In-game coins and items', "<p>Coins, gems, kites, upgrades and other items in the game are virtual. They have no real-world value, can't be bought with or exchanged for real money or transferred, and are licensed to you, not sold. We may change, rebalance or remove them in updates. If you uninstall the game or lose your device, your progress can be lost.</p>"),
+                ('Kite flying safety', "<p>Sky Cutter is a cartoon game. Real kite flying with glass-coated or metal string can injure people, birds and animals, and is restricted in some places. Follow local laws and fly real kites safely, away from roads and power lines.</p>"),
+                ('Ownership', '<p>The game, its name, characters, art, music and code belong to XeroSoft Labs or its licensors. Kite designs inspired by national colours are a tribute to kite flying traditions and imply no endorsement.</p>'),
+                ('Updates and availability', '<p>We may update, change or stop offering the game, or any part of it, at any time.</p>'),
+                ('No warranty', '<p>The game is provided "as is" and "as available", without warranties of any kind, to the extent the law allows. We don\'t promise that it will be error-free or uninterrupted.</p>'),
+                ('Limitation of liability', "<p>To the extent the law allows, XeroSoft Labs is not liable for indirect, incidental or consequential damages, or for loss of data or progress, arising from your use of the game. Nothing in these terms limits rights you have under consumer law that can't be excluded.</p>"),
+                ('Changes to these terms', '<p>We may update these terms. The date above shows the latest version. If you keep playing after a change, the new terms apply.</p>'),
+            ],
+        },
+    },
+    {
         "slug": "bus-croud",
         "name": "Bus Croud: Crowd Bus Puzzle",
         "short_name": "Bus Croud",
@@ -354,7 +408,7 @@ def xs_doc_page(app, page):
   <nav class="crumbs" aria-label="Breadcrumb"><a href="{up}">XeroSoft Labs</a><span class="ms">chevron_right</span><a href="../">{E(app['short_name'])}</a><span class="ms">chevron_right</span><span>{E(title)}</span></nav>
   <article class="doc">
     <h1>{E(title)}</h1>
-    <p class="updated">{E(app['name'])} by XeroSoft Labs &middot; Last updated: {UPDATED_TEXT}</p>
+    <p class="updated">{E(app['name'])} by XeroSoft Labs &middot; Last updated: {app.get('updated_text', UPDATED_TEXT)}</p>
     {doc_intro(app, page)}
     {doc_body(app, page)}
   </article>
@@ -383,7 +437,7 @@ def home_doc_page(app, page):
 <main class="doc">
   <a class="back" href="../"><img src="../assets/logo.png" alt="{E(app['short_name'])}"></a>
   <h1>{E(title)}</h1>
-  <p class="updated">{E(app['name'])} by XeroSoft Labs &middot; Last updated: {UPDATED_TEXT}</p>
+  <p class="updated">{E(app['name'])} by XeroSoft Labs &middot; Last updated: {app.get('updated_text', UPDATED_TEXT)}</p>
   {doc_intro(app, page)}
   {doc_body(app, page)}
 </main>
