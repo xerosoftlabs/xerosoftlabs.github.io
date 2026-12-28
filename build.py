@@ -15,13 +15,73 @@ import hashlib
 import os
 
 BASE = "https://xerosoftlabs.github.io"
-EMAIL = "streetstostadium.official@gmail.com"
-UPDATED = "2026-12-23"
-UPDATED_TEXT = "23 December 2026"
+STUDIO_EMAIL = "contact@xerosoft.com.np"  # the studio itself, and apps that set "email" to it
+EMAIL = "streetstostadium.official@gmail.com"  # default for the older games; matches their Play listings
+UPDATED = "2026-12-28"
+UPDATED_TEXT = "23 December 2026"  # policy date of apps without their own "updated_text"
+SITE_UPDATED_TEXT = "28 December 2026"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CSS_V = hashlib.sha1(open(os.path.join(ROOT, "assets/m3.css"), "rb").read()).hexdigest()[:8]
 
 APPS = [
+    {
+        "slug": "sheru-city",
+        "name": "Sheru Bhai Game: Sheru City",
+        "short_name": "Sheru City",
+        "package": "com.sherucity.game",
+        "email": STUDIO_EMAIL,
+        "updated_text": "28 December 2026",
+        "genre": "Action", "genre_icon": "location_city", "subgenre": "Open-world action",
+        "tagline": "Drive, fight and rule an Indian open city as Sheru Bhai, the lion in a suit.",
+        "description": [
+            "White suit. Gold chain. Black sunglasses. The city has a new boss, and he has a mane.",
+            "Step into Sheru City, an open world with bazaars, highways, villages, a lake and a beach. Live in your own haveli, call your family and bodyguards, and decide what kind of king you want to be.",
+            "Take on car chases, rescues, bar fights and side jobs from people all over the map, or just drive around and enjoy the city by day, by night and in the rain.",
+        ],
+        "features": [
+            ("directions_car", "Drive anything", "Classic sedans, a tiger-striped roadster, motorbikes, scooters and buses."),
+            ("storefront", "Live the city", "Visit shops and the club, swim in the pool, and buy cars, clothes and gear with money you earn in the game."),
+            ("local_police", "Stay ahead of the police", "Cause trouble and the stars go up. Lose them in the back streets, or face them with your crew."),
+            ("wifi_off", "Plays offline", "No internet needed, with three graphics levels for different phones."),
+        ],
+        "links": [],
+        "shots": 7,
+        "wide": True,  # landscape screenshots
+        "play_url": None,
+        "keywords": "sheru bhai game, sheru city, indian open world game, open world action game, indian car driving game",
+        # privacy facts. Must match the Play Console Data safety form ("no data collected" for 0.1.0: no ads SDK,
+        # no analytics, no accounts, no network code). Update both before ads, purchases or analytics ship.
+        "deletion_intro": "has no accounts, and XeroSoft Labs receives no data from it. Everything the game saves is on your device. Here is how to delete it.",
+        "privacy": {
+            "sections": [
+                ("Summary", "<p>Sheru City does not collect, share or sell any personal information. The game has no accounts, no ads, no analytics and no online features. We, XeroSoft Labs, receive no data from it.</p>"),
+                ("Your game progress", "<p>Your progress and settings are saved on your device. If device backup is switched on, Android may include them in your own Google backup, which we can't see. Uninstalling the game, or clearing its storage in Android Settings &rarr; Apps, deletes them from the device.</p>"),
+                ("Ads and purchases", "<p>The current version shows no ads and sells nothing for real money. The shops in the game use only money earned in the game. If ads or real-money purchases are added later, this policy will be updated before that version is released.</p>"),
+                ("Permissions", "<p>The game engine and the Google Play component that delivers the game's files declare internet access, network state and background download permissions. The game itself sends nothing over the internet. It does not ask for access to your contacts, camera, microphone, location, photos or files.</p>"),
+                ("Google Play", "<p>Google Play may collect data when you download and update the game, and may give us general statistics and crash reports, as described in the <a href=\"https://policies.google.com/privacy\" rel=\"noopener\">Google Privacy Policy</a>.</p>"),
+                ("Deleting your data", "<p>See <a href=\"../delete-data/\">how to delete your data</a>.</p>"),
+                ("Children", "<p>The game shows cartoon-style violence and is not meant for children. It collects no personal information from anyone, including children.</p>"),
+                ("Changes", "<p>If an update changes what data the game uses, we update this policy before that update is released. The date above shows the latest version.</p>"),
+            ],
+            "deletion": [
+                ("Progress on your device", "<p>Uninstall the game, or clear its storage in Android Settings &rarr; Apps &rarr; Sheru City &rarr; Storage. This deletes it from the device immediately.</p>"),
+                ("Google backup", "<p>If device backup is switched on, a copy may be in your own Google backup. You can manage or delete your backups in Android Settings &rarr; Google &rarr; Backup, or in Google Drive.</p>"),
+                ("Data we hold", "<p>None. The game sends nothing to us.</p>"),
+                ("Ask us", "<p>Questions? Email <a href=\"mailto:{EMAIL}?subject=Sheru%20City%20data\">{EMAIL}</a>. We keep your email only as long as needed to answer it.</p>"),
+            ],
+            "terms": [
+                ('Agreement', '<p>These terms apply to <b>Sheru Bhai Game: Sheru City</b> ("the game"), made by <b>XeroSoft Labs</b> ("we", "us"). By downloading or playing the game you agree to them. If you don\'t agree, please don\'t use the game. The Google Play Terms of Service also apply to apps downloaded from Google Play.</p>'),
+                ('Your licence', '<p>We give you a personal, non-exclusive, non-transferable, revocable licence to install and play the game on devices you own or control, for your own non-commercial entertainment. You may not copy, modify, decompile, reverse engineer, resell or distribute the game, or use cheats, modified versions or exploits, except where the law or an open licence allows it.</p>'),
+                ('In-game money and items', "<p>Money, cars, clothes, weapons and other items in the game are virtual. They have no real-world value, can't be bought with or exchanged for real money or transferred, and are licensed to you, not sold. We may change, rebalance or remove them in updates. If you uninstall the game or lose your device, your progress can be lost.</p>"),
+                ('It is only a game', "<p>Sheru City is fiction. Its people, places and events are invented. Don't copy its driving, fighting or crimes in real life.</p>"),
+                ('Ownership', '<p>The game belongs to XeroSoft Labs and its licensors. Some 3D models, sounds and fonts are made by other creators and used under open licences such as Creative Commons Attribution; they stay the property of their creators, who are credited in the game.</p>'),
+                ('Updates and availability', '<p>We may update, change or stop offering the game, or any part of it, at any time.</p>'),
+                ('No warranty', '<p>The game is provided "as is" and "as available", without warranties of any kind, to the extent the law allows. We don\'t promise that it will be error-free or uninterrupted.</p>'),
+                ('Limitation of liability', "<p>To the extent the law allows, XeroSoft Labs is not liable for indirect, incidental or consequential damages, or for loss of data or progress, arising from your use of the game. Nothing in these terms limits rights you have under consumer law that can't be excluded.</p>"),
+                ('Changes to these terms', '<p>We may update these terms. The date above shows the latest version. If you keep playing after a change, the new terms apply.</p>'),
+            ],
+        },
+    },
     {
         "slug": "street-to-stadium",
         "name": "Street to Stadium: Football",
@@ -231,11 +291,11 @@ def head(title, desc, path, image=None, extra=""):
 """
 
 
-def foot(up):
+def foot(up, email=STUDIO_EMAIL):
     return f"""<footer><div class="in">
   <span>&copy; 2026 XeroSoft Labs</span>
   <a href="{up}privacy/">Privacy</a>
-  <a href="mailto:{EMAIL}">Contact</a>
+  <a href="mailto:{email}">Contact</a>
   <a class="sp" href="{up}#games">Games</a>
 </div></footer>
 </body>
@@ -245,6 +305,10 @@ def foot(up):
 
 def ld(obj):
     return f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>\n'
+
+
+def app_email(app):
+    return app.get("email", EMAIL)
 
 
 def status_tag(app):
@@ -267,13 +331,13 @@ def write(path, text):
 
 def home():
     org = {"@context": "https://schema.org", "@type": "Organization", "name": "XeroSoft Labs", "url": BASE + "/",
-           "logo": BASE + "/assets/mark.png", "email": EMAIL}
-    t = head("XeroSoft Labs: casual and idle mobile games", "XeroSoft Labs is an independent studio making casual, puzzle and idle games for Android, including Street to Stadium, Bus Croud and Ludo Royale.", "/", extra=ld(org))
+           "logo": BASE + "/assets/mark.png", "email": STUDIO_EMAIL}
+    t = head("XeroSoft Labs: mobile games for Android", "XeroSoft Labs is an independent studio making action, puzzle and idle games for Android, including Sheru City, Street to Stadium and Sky Cutter.", "/", extra=ld(org))
     t += f"""<main>
   <section class="hero">
     <h1>Playful games for every pocket.</h1>
-    <p>XeroSoft Labs is an independent studio making casual, puzzle and idle games for Android.</p>
-    <div class="actions"><a class="btn filled" href="#games">Our games</a><a class="btn outlined" href="mailto:{EMAIL}">Contact us</a></div>
+    <p>XeroSoft Labs is an independent studio making action, puzzle and idle games for Android.</p>
+    <div class="actions"><a class="btn filled" href="#games">Our games</a><a class="btn outlined" href="mailto:{STUDIO_EMAIL}">Contact us</a></div>
   </section>
   <section class="sec" id="games">
     <h2>Games</h2>
@@ -283,9 +347,9 @@ def home():
   <section class="about" id="about">
     <h2>About the studio</h2>
     <div>
-      <p>We're a small team that prototypes fast, tests with real players and only ships what feels fun. Every game has its own original characters and art.</p>
+      <p>We're a small team that prototypes fast, tests with real players and only ships what feels fun.</p>
       <p>We keep things fair: plain-language privacy policies for every game, and no tricks.</p>
-      <p id="contact">Business, press or support: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+      <p id="contact">Business, press or support: <a href="mailto:{STUDIO_EMAIL}">{STUDIO_EMAIL}</a></p>
     </div>
   </section>
 </main>
@@ -313,7 +377,8 @@ def app_page(app):
             else '<span class="btn tonal block static"><span class="ms">schedule</span>Coming soon to Google Play</span>')
     site = next((l for l in app["links"] if l[1] == "Official website"), None)
     site_btn = f'<a class="btn outlined block" href="{site[2]}"><span class="ms">language</span>Official website</a>' if site else ""
-    shots = "".join(f'<img src="{a}shot{i}.webp" alt="{E(app["short_name"])} screenshot {i}" width="270" height="480" loading="lazy">' for i in range(1, app["shots"] + 1))
+    size = 'width="1120" height="630"' if app.get("wide") else 'width="270" height="480"'
+    shots = "".join(f'<img src="{a}shot{i}.webp" alt="{E(app["short_name"])} screenshot {i}" {size} loading="lazy">' for i in range(1, app["shots"] + 1))
     feats = "".join(f'<li><span class="ms">check_circle</span><span><b>{E(h)}.</b> {E(p)}</span></li>' for ic, h, p in app["features"])
     socials = [l for l in app["links"] if l[1] != "Official website"]
     links = "".join(f'<a href="{u}" rel="noopener"><span class="ms">{ic}</span>{E(n)}<span class="ms end">open_in_new</span></a>' for ic, n, u in socials)
@@ -326,7 +391,7 @@ def app_page(app):
       <div class="head"><img src="{a}icon.png" alt="{E(app['short_name'])} icon" width="96" height="96">
         <div><h1>{E(app['name'])}</h1><div class="dev">XeroSoft Labs</div></div></div>
       <img class="feature" src="{a}feature.webp" alt="{E(app['name'])}" width="1024" height="500">
-      <h2>Screenshots</h2><div class="shots">{shots}</div>
+      <h2>Screenshots</h2><div class="shots{' wide' if app.get('wide') else ''}">{shots}</div>
       <h2>About this game</h2>{''.join(f'<p>{E(p)}</p>' for p in app['description'])}
       <h2>What you can do</h2><ul class="checks">{feats}</ul>
     </div>
@@ -339,12 +404,12 @@ def app_page(app):
         <dt>Platform</dt><dd>Android</dd>
         <dt>Developer</dt><dd>XeroSoft Labs</dd></dl></div>
       {f'<div class="panel links"><h3>Follow</h3>{links}</div>' if links else ''}
-      <div class="panel links"><h3>Privacy and support</h3>{legal}<a href="mailto:{EMAIL}?subject={E(app['short_name'])}"><span class="ms">mail</span>Email support<span class="ms end">chevron_right</span></a></div>
+      <div class="panel links"><h3>Privacy and support</h3>{legal}<a href="mailto:{app_email(app)}?subject={E(app['short_name'])}"><span class="ms">mail</span>Email support<span class="ms end">chevron_right</span></a></div>
     </aside>
   </div>
 </main>
 """
-    write(path, t + foot(up))
+    write(path, t + foot(up, app_email(app)))
     legal_pages(app)
 
 
@@ -369,6 +434,8 @@ def doc_intro(app, page):
     n = E(app["name"])
     if page == "privacy":
         return f"<p><b>{n}</b> (\"the game\") is made by <b>XeroSoft Labs</b>. This policy explains what happens to your information when you play.</p>"
+    if page == "delete-data" and app.get("deletion_intro"):
+        return f"<p><b>{n}</b> {app['deletion_intro']}</p>"
     if page == "delete-data":
         return (f"<p><b>{n}</b> has no accounts of its own, and XeroSoft Labs keeps no player data on its servers. The data the game uses is stored "
                 "on your device or by Google (AdMob ads and optional Google Play Games sign-in). Here is how to delete each kind.</p>")
@@ -377,10 +444,10 @@ def doc_intro(app, page):
 
 def doc_body(app, page):
     key = DOCS[page][1]
-    body = "".join(f"<h2>{E(h)}</h2>{x.replace('{EMAIL}', EMAIL)}" for h, x in app["privacy"][key])
+    body = "".join(f"<h2>{E(h)}</h2>{x.replace('{EMAIL}', app_email(app))}" for h, x in app["privacy"][key])
     if page == "delete-data":
         body += '<p>Full details: <a href="../privacy/">privacy policy</a>.</p>'
-    return body + f'<h2>Contact</h2><p>Questions: <a href="mailto:{EMAIL}">{EMAIL}</a></p>'
+    return body + f'<h2>Contact</h2><p>Questions: <a href="mailto:{app_email(app)}">{app_email(app)}</a></p>'
 
 
 def redirect_page(title, url):
@@ -414,7 +481,7 @@ def xs_doc_page(app, page):
   </article>
 </main>
 """
-    write(path, t + foot(up))
+    write(path, t + foot(up, app_email(app)))
 
 
 def home_doc_page(app, page):
@@ -479,14 +546,14 @@ def studio_privacy():
     t += f"""<main>
   <article class="doc">
     <h1>Privacy</h1>
-    <p class="updated">Last updated: {UPDATED_TEXT}</p>
+    <p class="updated">Last updated: {SITE_UPDATED_TEXT}</p>
     <p>Each XeroSoft Labs game has its own privacy policy, because each game handles data differently. A game's policy is also linked from its Google Play store listing.</p>
     <h2>Game privacy policies</h2>
     <div class="list">{rows}</div>
     <h2>This website</h2>
     <p>This website has no accounts, forms, cookies, ads or analytics. It is hosted on GitHub Pages; GitHub may keep standard server logs, such as IP addresses, to run and secure the service, as described in the GitHub Privacy Statement.</p>
     <h2>Contact</h2>
-    <p>Questions about privacy: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+    <p>Questions about privacy: <a href="mailto:{STUDIO_EMAIL}">{STUDIO_EMAIL}</a></p>
   </article>
 </main>
 """

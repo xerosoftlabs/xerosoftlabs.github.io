@@ -71,6 +71,7 @@ a.item:hover { background: var(--s2); text-decoration: none; }
 .content h2 { font-size: 22px; font-weight: 400; margin: 32px 0 12px; }
 .shots { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; }
 .shots img { width: 180px; height: auto; flex: none; border-radius: 12px; scroll-snap-align: start; }
+.shots.wide img { width: min(440px, 84vw); }
 .content p { margin: 0 0 12px; color: var(--on-var); font-size: 17px; }
 .checks { list-style: none; margin: 0; padding: 0; }
 .checks li { display: flex; gap: 12px; padding: 8px 0; color: var(--on-var); font-size: 16px; }
