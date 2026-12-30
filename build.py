@@ -8,6 +8,7 @@ An app with its own website ("home": base URL, "home_repo": its local repo) keep
 pages there: this script writes them into that repo (in the app site's style) and makes the XeroSoft copies redirect
 to them, except pages listed in "both", which are full pages on both sites. Commit and push both repos.
 Rules: an app shows "Coming soon" until it has a play_url; nothing is claimed that the game doesn't do.
+An app whose policy is hosted elsewhere sets "policy_url" (the one on its Play listing) and leaves "privacy" as None.
 """
 import html
 import json
@@ -15,15 +16,73 @@ import hashlib
 import os
 
 BASE = "https://xerosoftlabs.github.io"
+PLAY_DEV = "https://play.google.com/store/apps/developer?id=XeroSoft+Labs"
 STUDIO_EMAIL = "contact@xerosoft.com.np"  # the studio itself, and apps that set "email" to it
 EMAIL = "streetstostadium.official@gmail.com"  # default for the older games; matches their Play listings
-UPDATED = "2026-12-28"
+UPDATED = "2026-12-30"
 UPDATED_TEXT = "23 December 2026"  # policy date of apps without their own "updated_text"
-SITE_UPDATED_TEXT = "28 December 2026"
+SITE_UPDATED_TEXT = "30 December 2026"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CSS_V = hashlib.sha1(open(os.path.join(ROOT, "assets/m3.css"), "rb").read()).hexdigest()[:8]
 
 APPS = [
+    {
+        "slug": "bus-croud",
+        "name": "Bus Croud: Crowd Bus Puzzle",
+        "short_name": "Bus Croud",
+        "package": "com.bus.croud",
+        "email": STUDIO_EMAIL,
+        "genre": "Puzzle", "genre_icon": "extension", "subgenre": "Crowd bus puzzle",
+        "tagline": "Tap buses out of the jam and board the crowd by colour. A relaxing bus puzzle!",
+        "description": [
+            "The city plaza is packed with passengers, and the parking lot is stuck in a traffic jam.",
+            "Tap a bus to drive it out the way its arrow points, park it at the stop, and board the passengers that match its colour. Fill every bus and clear the crowd to finish the level.",
+            "Each level is a new parking jam with buses facing every direction. There are only a few parking spots, so the order you pick matters. Levels grow from simple jams to busy plazas with hundreds of passengers.",
+        ],
+        "features": [
+            ("touch_app", "One-tap controls", "Tap a bus to move it in the direction of its arrow."),
+            ("psychology", "Plan your moves", "A blocked bus can't get out, so think before you tap."),
+            ("palette", "Match the colours", "Board passengers onto the bus of the same colour."),
+            ("bolt", "Boosters when you're stuck", "Shuffle or sort the crowd, open an extra parking spot, or undo a move."),
+            ("redeem", "Daily rewards", "Claim free coins every day, with bonus gifts on a 30-day streak."),
+        ],
+        "links": [],
+        "shots": 3,
+        "play_url": "https://play.google.com/store/apps/details?id=com.bus.croud",
+        "price": "Free, contains ads",
+        "policy_url": "https://xerosoft.com.np/BusCroud/privacy-policy.html",  # the policy its Play listing links to
+        "keywords": "bus puzzle, crowd bus puzzle, bus jam puzzle, parking jam, color sort game",
+        "privacy": None,  # policy lives at policy_url
+    },
+    {
+        "slug": "ludo-royale",
+        "name": "Ludo Royale: Offline Dice Game",
+        "short_name": "Ludo Royale",
+        "package": "com.ludo.royale",
+        "email": STUDIO_EMAIL,
+        "genre": "Board", "genre_icon": "casino", "subgenre": "Classic board game",
+        "tagline": "Play Ludo offline against the computer or with friends, 2 to 8 players on one phone.",
+        "description": [
+            "The classic Ludo board game, playable offline. Roll the dice, race your tokens around the board and bring them all home first.",
+            "Play against Easy, Normal or Hard bots, pass the phone around with friends and family, or start a party game with up to 8 players. No account and no internet needed.",
+            "Pick Classic, Quick or 5 Minutes mode, set your own house rules, and earn coins to unlock new dice, tokens and boards.",
+        ],
+        "features": [
+            ("smart_toy", "Play against the computer", "Three bot levels: Easy, Normal and Hard."),
+            ("groups", "Pass and play", "2, 3 or 4 players take turns on one phone."),
+            ("celebration", "Party mode", "2 to 8 players on special boards, mixing people and bots."),
+            ("timer", "Three game modes", "Classic, Quick and 5 Minutes."),
+            ("tune", "Your house rules", "Choose which rolls bring tokens out, how many tokens to play and the game speed."),
+            ("redeem", "Daily bonus and missions", "Earn coins for new dice, token sets and board themes."),
+        ],
+        "links": [],
+        "shots": 3,
+        "play_url": "https://play.google.com/store/apps/details?id=com.ludo.royale",
+        "price": "Free, contains ads",
+        "policy_url": "https://xerosoft.com.np/LudoRoyale/privacy-policy.html",
+        "keywords": "ludo, ludo game, ludo offline, board game, dice game, ludo royale",
+        "privacy": None,
+    },
     {
         "slug": "sheru-city",
         "name": "Sheru Bhai Game: Sheru City",
@@ -205,52 +264,6 @@ APPS = [
             ],
         },
     },
-    {
-        "slug": "bus-croud",
-        "name": "Bus Croud: Crowd Bus Puzzle",
-        "short_name": "Bus Croud",
-        "package": "com.bus.croud",
-        "genre": "Puzzle", "genre_icon": "extension", "subgenre": "Crowd bus puzzle",
-        "tagline": "Tap buses out of the jam and board the crowd by colour. A relaxing bus puzzle!",
-        "description": [
-            "The bus station is packed. A crowd of passengers is waiting in line, and the parking lot is stuck in a traffic jam.",
-            "Tap a bus to drive it out the way its arrow points, send it to the stop, and board the passengers that match its colour. Clear the queue, free every bus and solve the jam.",
-            "Each level is a new parking puzzle: watch the arrows, find the right order and untangle the bus jam one move at a time.",
-        ],
-        "features": [
-            ("touch_app", "One-tap controls", "Tap a bus to move it in the direction of its arrow."),
-            ("psychology", "Plan your moves", "A blocked bus can't get out, so think before you tap."),
-            ("palette", "Match the colours", "Board passengers onto the bus of the same colour."),
-            ("self_improvement", "No time pressure", "Relaxing puzzles, perfect for short breaks."),
-        ],
-        "links": [],
-        "shots": 3,
-        "play_url": None,
-        "keywords": "bus puzzle, crowd bus puzzle, bus jam puzzle, parking jam, color sort game",
-        "privacy": None,  # to be filled from the game's real data use before publishing its policy
-    },
-    {
-        "slug": "ludo-royale",
-        "name": "Ludo Royale: Board & Dice",
-        "short_name": "Ludo Royale",
-        "package": "com.ludo.royale",
-        "genre": "Board", "genre_icon": "casino", "subgenre": "Classic board game",
-        "tagline": "Roll the dice, race your tokens home and claim the crown.",
-        "description": [
-            "The classic board game you grew up with, dressed up for royalty.",
-            "Roll the dice, move your tokens around the board, knock rivals back to the start and race to the crown.",
-        ],
-        "features": [
-            ("groups", "Play with friends", "Gather friends and family around the board."),
-            ("casino", "Roll the dice", "Simple, fast turns that anyone can pick up."),
-            ("military_tech", "Race to the crown", "Get all your tokens home first to win."),
-        ],
-        "links": [],
-        "shots": 3,
-        "play_url": None,
-        "keywords": "ludo, ludo game, board game, dice game, ludo royale",
-        "privacy": None,
-    },
 ]
 
 E = html.escape
@@ -331,13 +344,13 @@ def write(path, text):
 
 def home():
     org = {"@context": "https://schema.org", "@type": "Organization", "name": "XeroSoft Labs", "url": BASE + "/",
-           "logo": BASE + "/assets/mark.png", "email": STUDIO_EMAIL}
-    t = head("XeroSoft Labs: mobile games for Android", "XeroSoft Labs is an independent studio making action, puzzle and idle games for Android, including Sheru City, Street to Stadium and Sky Cutter.", "/", extra=ld(org))
+           "logo": BASE + "/assets/mark.png", "email": STUDIO_EMAIL, "sameAs": [PLAY_DEV]}
+    t = head("XeroSoft Labs: mobile games for Android", "XeroSoft Labs is an independent studio making action, puzzle and board games for Android. Bus Croud and Ludo Royale are out now on Google Play.", "/", extra=ld(org))
     t += f"""<main>
   <section class="hero">
     <h1>Playful games for every pocket.</h1>
-    <p>XeroSoft Labs is an independent studio making action, puzzle and idle games for Android.</p>
-    <div class="actions"><a class="btn filled" href="#games">Our games</a><a class="btn outlined" href="mailto:{STUDIO_EMAIL}">Contact us</a></div>
+    <p>XeroSoft Labs is an independent studio making action, puzzle and board games for Android. Bus Croud and Ludo Royale are out now on Google Play.</p>
+    <div class="actions"><a class="btn filled" href="#games">Our games</a><a class="btn outlined" href="{E(PLAY_DEV)}">See us on Google Play</a></div>
   </section>
   <section class="sec" id="games">
     <h2>Games</h2>
@@ -366,11 +379,14 @@ def app_page(app):
             "applicationCategory": "GameApplication", "genre": app["genre"], "description": " ".join(app["description"]),
             "image": f"{BASE}/assets/apps/{s}/feature.jpg", "url": BASE + path,
             "author": {"@type": "Organization", "name": "XeroSoft Labs", "url": BASE + "/"}}
+    if app["play_url"]:
+        soft["installUrl"] = app["play_url"]
+        soft["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "XeroSoft Labs", "item": BASE + "/"},
         {"@type": "ListItem", "position": 2, "name": "Games", "item": BASE + "/#games"},
         {"@type": "ListItem", "position": 3, "name": app["short_name"], "item": BASE + path}]}
-    desc = f"{app['short_name']} by XeroSoft Labs: {app['tagline']} Coming soon to Android."
+    desc = f"{app['short_name']} by XeroSoft Labs: {app['tagline']} {'Free on Google Play.' if app['play_url'] else 'Coming soon to Android.'}"
     t = head(f"{app['name']} | XeroSoft Labs", desc, path, f"/assets/apps/{s}/feature.jpg",
              extra=f'<meta name="keywords" content="{E(app["keywords"])}">\n' + ld(soft) + ld(crumbs))
     play = (f'<a class="btn filled block" href="{app["play_url"]}"><span class="ms">shop</span>Get it on Google Play</a>' if app["play_url"]
@@ -384,6 +400,9 @@ def app_page(app):
     links = "".join(f'<a href="{u}" rel="noopener"><span class="ms">{ic}</span>{E(n)}<span class="ms end">open_in_new</span></a>' for ic, n, u in socials)
     icons = {"privacy": "policy", "delete-data": "delete", "terms": "gavel"}
     legal = "".join(f'<a href="{doc_url(app, k, up)}"><span class="ms">{icons[k]}</span>{DOCS[k][0]}<span class="ms end">chevron_right</span></a>' for k in doc_pages(app))
+    if app.get("policy_url"):
+        legal = f'<a href="{app["policy_url"]}"><span class="ms">{icons["privacy"]}</span>{DOCS["privacy"][0]}<span class="ms end">open_in_new</span></a>' + legal
+    price = f"\n        <dt>Price</dt><dd>{E(app['price'])}</dd>" if app.get("price") else ""
     t += f"""<main>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="{up}">XeroSoft Labs</a><span class="ms">chevron_right</span><a href="{up}#games">Games</a><span class="ms">chevron_right</span><span>{E(app['short_name'])}</span></nav>
   <div class="layout">
@@ -398,7 +417,7 @@ def app_page(app):
     <aside class="side">
       <div class="panel">{play}{site_btn}</div>
       <div class="panel"><h3>Details</h3><dl class="facts">
-        <dt>Status</dt><dd>{'On Google Play' if app['play_url'] else 'Coming soon'}</dd>
+        <dt>Status</dt><dd>{'On Google Play' if app['play_url'] else 'Coming soon'}</dd>{price}
         <dt>Genre</dt><dd>{E(app['genre'])}</dd>
         <dt>Type</dt><dd>{E(app['subgenre'])}</dd>
         <dt>Platform</dt><dd>Android</dd>
@@ -540,8 +559,8 @@ def legal_pages(app):
 
 def studio_privacy():
     up = "../"
-    rows = "".join(f'<a class="item" href="{doc_url(a, "privacy", up)}"><img src="{up}assets/apps/{a["slug"]}/icon.png" alt="" width="64" height="64"><div class="t"><div class="n">{E(a["name"])}</div><div class="m">Privacy policy</div></div><span class="ms">chevron_right</span></a>'
-                   for a in APPS if a["privacy"])
+    rows = "".join(f'<a class="item" href="{a.get("policy_url") or doc_url(a, "privacy", up)}"><img src="{up}assets/apps/{a["slug"]}/icon.png" alt="" width="64" height="64"><div class="t"><div class="n">{E(a["name"])}</div><div class="m">Privacy policy</div></div><span class="ms">chevron_right</span></a>'
+                   for a in APPS if a["privacy"] or a.get("policy_url"))
     t = head("Privacy | XeroSoft Labs", "Privacy policies for XeroSoft Labs games and this website.", "/privacy/")
     t += f"""<main>
   <article class="doc">
